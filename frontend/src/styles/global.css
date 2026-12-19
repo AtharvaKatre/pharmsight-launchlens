@@ -780,9 +780,39 @@ textarea {
 
 .login__panel {
   display: grid;
+  /* The form stays centred; the credit line sits at the bottom of the panel. */
+  grid-template-rows: minmax(0, 1fr) auto;
   place-items: center;
+  gap: 24px;
   padding: 40px 24px;
   background: var(--surface);
+}
+
+.login__credit {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.login__credit a {
+  color: var(--ink-2);
+  font-weight: 550;
+  text-decoration: none;
+}
+
+.login__credit a:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+.login__credit-sep {
+  color: var(--faint);
+}
+
+.login__github {
+  display: inline-flex;
 }
 
 .login__form {

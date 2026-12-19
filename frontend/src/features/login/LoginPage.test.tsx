@@ -88,4 +88,17 @@ describe("LoginPage", () => {
     expect(await screen.findByText("Dashboard content")).toBeInTheDocument();
     expect(router.state.location.pathname).toBe("/dashboard");
   });
+
+  it("credits the author and links to the source code in new tabs", async () => {
+    renderApp("/login");
+
+    const author = await screen.findByRole("link", { name: "Atharva" });
+    expect(author).toHaveAttribute("href", "https://www.linkedin.com/in/atharvakatre/");
+    const repo = screen.getByRole("link", { name: "Source code on GitHub" });
+    expect(repo).toHaveAttribute("href", "https://github.com/AtharvaKatre/pharmsight-launchlens");
+    for (const link of [author, repo]) {
+      expect(link).toHaveAttribute("target", "_blank");
+      expect(link).toHaveAttribute("rel", "noopener noreferrer");
+    }
+  });
 });
